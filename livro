@@ -1,0 +1,56 @@
+acervo = []
+
+while True:
+    print("\n=== BIBLIOTECA BOLADONA ===")
+    print("1 - Cadastrar livro")
+    print("2 - Consultar livro")
+    print("3 - Listar")
+    print("0 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        titulo = input("Título: ")
+        autor = input("Autor: ")
+        ano = int(input("Ano: "))
+
+        livro = {
+            "titulo": titulo,
+            "autor": autor,
+            "ano": ano
+        }
+
+        acervo.append(livro)
+        print("Livro cadastrado.")
+
+    elif opcao == "2":
+        procurado = input("Título: ")
+        encontrado = None
+
+        for livro in acervo:
+            if livro["titulo"] == procurado:
+                encontrado = livro
+                break
+
+        if encontrado:
+            print(f"Autor: {encontrado['autor']}")
+            print(f"Ano: {encontrado.get('ano', 'ano desconhecido')}")
+        else:
+            print("Nao esta no acervo.")
+
+    elif opcao == "3":
+        if len(acervo) == 0:
+            print("Acervo vazio.")
+        else:
+            for livro in acervo:
+                ano = livro.get("ano", "ano desconhecido")
+                print(f"{livro['titulo']} ({ano}) - {livro['autor']}")
+
+            print(f"Total: {len(acervo)} livros")
+
+    elif opcao == "0":
+        print("Programa encerrado.")
+        break
+
+    else:
+        print("Opção inválida. Tente novamente.")
